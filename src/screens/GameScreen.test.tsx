@@ -79,6 +79,38 @@ describe('GameScreen', () => {
     )
   })
 
+  it('目标模式语音可用时隐藏目标字', () => {
+    const characters = getSet('characters')!
+    render(
+      <GameScreen
+        set={characters}
+        level={characters.levels[0]}
+        voiceOn={true}
+        sfxOn={false}
+        onExit={() => {}}
+        onFinish={() => {}}
+      />,
+    )
+    expect(screen.getByTestId('prompt-target')).toHaveTextContent('?')
+  })
+
+  it('目标模式语音关闭时显示目标字兜底', () => {
+    const characters = getSet('characters')!
+    render(
+      <GameScreen
+        set={characters}
+        level={characters.levels[0]}
+        voiceOn={false}
+        sfxOn={false}
+        onExit={() => {}}
+        onFinish={() => {}}
+      />,
+    )
+    const shown = screen.getByTestId('prompt-target').textContent
+    expect(shown).toMatch(/^[大小上下]$/)
+    expect(shown).not.toBe('?')
+  })
+
   it('退出需二次确认', async () => {
     const onExit = vi.fn()
     render(<GameScreen {...baseProps} onExit={onExit} />)

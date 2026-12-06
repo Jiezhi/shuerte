@@ -3,6 +3,7 @@ import { GridBoard } from '../components/Grid/GridBoard'
 import { PromptBar } from '../components/PromptBar'
 import { elapsedOf } from '../game/stateMachine'
 import { useGame } from '../game/useGame'
+import { tts } from '../services/tts'
 import type { ContentSet, LevelDef } from '../types/game'
 import styles from './GameScreen.module.css'
 
@@ -35,6 +36,18 @@ export function GameScreen({
     { set, level },
     { voiceOn, sfxOn },
   )
+
+  // 语音真正可用（开启且有声源）时隐藏目标字，孩子需听音辨字；
+  // 声源异步加载，需监听可用性变化后再隐藏
+  const [voiceUsable, setVoiceUsable] = useState(
+    () => voiceOn && tts.hasVoiceFor(set.lang),
+  )
+  useEffect(() => {
+    setVoiceUsable(voiceOn && tts.hasVoiceFor(set.lang))
+    return tts.onAvailabilityChange(() => {
+      setVoiceUsable(voiceOn && tts.hasVoiceFor(set.lang))
+    })
+  }, [voiceOn, set])
 
   const [wrong, setWrong] = useState<{ id: string; at: number } | null>(null)
   useEffect(() => {
@@ -99,7 +112,12 @@ export function GameScreen({
           {state.hits} / {state.targetOrder.length}
         </span>
       </header>
-      <PromptBar mode={set.mode} target={target} onReplay={replay} />
+      <PromptBar
+        mode={set.mode}
+        target={target}
+        onReplay={replay}
+        hideTarget={voiceUsable}
+      />
       <GridBoard
         cells={state.cells}
         grid={level.grid}

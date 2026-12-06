@@ -22,6 +22,10 @@
   line-height: 1;
 }
 
+.masked {
+  color: var(--color-text-soft);
+}
+
 .replay {
   min-width: var(--touch-min);
   min-height: var(--touch-min);
