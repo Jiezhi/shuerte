@@ -1,6 +1,6 @@
 import type { ContentSet, LevelDef } from '../types/game'
 import { numberLevels } from './numbers'
-import { letterLevels } from './letters'
+import { letterLevels, lowercaseLetterLevels } from './letters'
 import { characterLevels } from './characters'
 
 export const CONTENT_SETS: readonly ContentSet[] = [
@@ -21,6 +21,15 @@ export const CONTENT_SETS: readonly ContentSet[] = [
     lang: 'en-US',
     mode: 'sequential',
     levels: letterLevels,
+  },
+  {
+    id: 'lowercase',
+    name: '小写字母',
+    icon: '🔡',
+    colorVar: '--color-purple',
+    lang: 'en-US',
+    mode: 'sequential',
+    levels: lowercaseLetterLevels,
   },
   {
     id: 'characters',
