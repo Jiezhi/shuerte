@@ -1,0 +1,66 @@
+.board {
+  display: grid;
+  gap: clamp(10px, 2.5vw, 16px);
+  width: min(92vw, 540px);
+}
+
+.cell {
+  min-width: var(--touch-min);
+  min-height: var(--touch-min);
+  aspect-ratio: 1;
+  border-radius: var(--radius-md);
+  background: var(--color-cell);
+  border: 3px solid var(--set-color, var(--color-primary));
+  box-shadow: var(--shadow-cell);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--font-size-cell);
+  font-weight: 700;
+  color: var(--color-text);
+  transition: transform 0.12s ease;
+}
+
+.cell:active {
+  transform: scale(0.94);
+}
+
+.found {
+  background: var(--color-cell-found);
+  border-color: var(--color-cell-found-border);
+  color: var(--color-text-soft);
+  animation: pop 0.35s ease;
+  cursor: default;
+}
+
+.wrong {
+  animation: wobble 0.45s ease;
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(0.9);
+  }
+  55% {
+    transform: scale(1.12);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes wobble {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-9px);
+  }
+  50% {
+    transform: translateX(9px);
+  }
+  75% {
+    transform: translateX(-5px);
+  }
+}

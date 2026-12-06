@@ -1,0 +1,7 @@
+services:
+  shuerte:
+    build: .
+    image: shuerte:latest
+    ports:
+      - '8080:80'
+    restart: unless-stopped

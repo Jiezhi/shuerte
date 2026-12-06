@@ -1,0 +1,28 @@
+.row {
+  display: flex;
+  gap: clamp(8px, 2vw, 16px);
+  font-size: clamp(48px, 14vw, 80px);
+  line-height: 1;
+}
+
+.lit {
+  color: var(--color-star);
+  text-shadow: 0 2px 0 rgba(58, 46, 57, 0.15);
+  animation: starPop 0.45s ease backwards;
+}
+
+.dim {
+  color: #d8d2c4;
+}
+
+@keyframes starPop {
+  0% {
+    transform: scale(0) rotate(-30deg);
+  }
+  70% {
+    transform: scale(1.25) rotate(8deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}

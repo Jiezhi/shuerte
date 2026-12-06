@@ -1,0 +1,8 @@
+node_modules
+dist
+coverage
+.git
+.claude
+*.md
+*.log
+.DS_Store

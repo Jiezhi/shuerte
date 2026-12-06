@@ -1,0 +1,36 @@
+:root {
+  /* 色板 */
+  --color-bg-top: #fdf6ec;
+  --color-bg-bottom: #fae8d8;
+  --color-surface: #ffffff;
+  --color-text: #3a2e39;
+  --color-text-soft: #8a7e8b;
+  --color-primary: #ff7b54;
+  --color-primary-deep: #f4511e;
+  --color-success: #6bcb77;
+  --color-danger: #ff6b6b;
+  --color-info: #4d96ff;
+  --color-purple: #9b5de5;
+  --color-star: #ffc93c;
+  --color-cell: #ffffff;
+  --color-cell-found: #c7f0db;
+  --color-cell-found-border: #6bcb77;
+
+  /* 形状 */
+  --radius-lg: 24px;
+  --radius-md: 16px;
+  --radius-sm: 10px;
+  --shadow-card: 0 6px 18px rgba(58, 46, 57, 0.12);
+  --shadow-cell: 0 4px 0 rgba(58, 46, 57, 0.15);
+
+  /* 字体 */
+  --font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei',
+    system-ui, -apple-system, sans-serif;
+  --font-size-cell: clamp(30px, 9vw, 52px);
+  --font-size-target: clamp(40px, 12vw, 64px);
+  --font-size-title: clamp(26px, 7vw, 40px);
+  --font-size-body: clamp(16px, 4vw, 20px);
+
+  /* 触控 */
+  --touch-min: 72px;
+}
