@@ -29,7 +29,7 @@ beforeEach(() => {
 })
 
 describe('useGame', () => {
-  it('开局进入 playing，生成网格并播报第一个目标', () => {
+  it('开局进入 playing，生成网格并分段播报第一个目标', async () => {
     const { result } = renderHook(() =>
       useGame(
         { set: characters, level: characters.levels[0] },
@@ -39,20 +39,27 @@ describe('useGame', () => {
     expect(result.current.state.status).toBe('playing')
     expect(result.current.state.cells).toHaveLength(4)
     expect(result.current.target).toBeDefined()
-    expect(tts.speak).toHaveBeenCalledWith(
-      expect.stringMatching(/^请找到 .$/),
-      'zh-CN',
-    )
+    expect(tts.speak).toHaveBeenNthCalledWith(1, '请找到', 'zh-CN')
+    await vi.waitFor(() => {
+      expect(tts.speak).toHaveBeenNthCalledWith(
+        2,
+        expect.stringMatching(/^[大小上下]$/),
+        'zh-CN',
+      )
+    })
   })
 
-  it('顺序模式按自然顺序播报', () => {
+  it('顺序模式分段播报：提示语与目标之间有停顿', async () => {
     renderHook(() =>
       useGame(
         { set: numbers, level: numbers.levels[0] },
         { voiceOn: true, sfxOn: true },
       ),
     )
-    expect(tts.speak).toHaveBeenLastCalledWith('下一个是 1', 'zh-CN')
+    expect(tts.speak).toHaveBeenNthCalledWith(1, '下一个是', 'zh-CN')
+    await vi.waitFor(() => {
+      expect(tts.speak).toHaveBeenNthCalledWith(2, '1', 'zh-CN')
+    })
   })
 
   it('点对目标计入命中并播放正确音效', () => {
@@ -121,7 +128,7 @@ describe('useGame', () => {
     expect(result.current.state.finishedAt).not.toBeNull()
   })
 
-  it('speakItem 播报指定内容', () => {
+  it('speakItem 分段播报指定内容', async () => {
     const { result } = renderHook(() =>
       useGame(
         { set: numbers, level: numbers.levels[0] },
@@ -129,6 +136,8 @@ describe('useGame', () => {
       ),
     )
     act(() => result.current.speakItem({ id: '5', display: '5', speech: '5' }))
-    expect(tts.speak).toHaveBeenCalledWith('下一个是 5', 'zh-CN')
+    await vi.waitFor(() => {
+      expect(tts.speak).toHaveBeenCalledWith('5', 'zh-CN')
+    })
   })
 })
